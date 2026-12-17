@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knowledge+ 知識補給站</title>
+<style>
+:root {
+  --bg:#f3f7fc;
+  --card:#ffffff;
+  --text:#183153;
+  --muted:#71839a;
+  --blue:#2878e8;
+  --line:#e5edf6;
+}
+.dark {
+  --bg:#101c2e;
+  --card:#1b2b42;
+  --text:#eef5ff;
+  --muted:#a9bad0;
+  --line:#34445b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;
+}
+header{
+  background:var(--card);padding:17px 5%;
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;
+}
+.logo{font-size:23px;font-weight:900;color:var(--blue)}
+.logo span{color:var(--text)}
+button{cursor:pointer;font:inherit}
+.header-btn{
+  border:1px solid var(--line);background:var(--card);
+  color:var(--text);border-radius:10px;padding:9px 13px;
+}
+.container{max-width:1200px;margin:auto;padding:28px 5%}
+.welcome{
+  background:linear-gradient(120deg,#1765d5,#42a5f5);
+  color:white;padding:30px;border-radius:20px;
+  margin-bottom:25px;
+}
+.welcome h1{margin:0 0 10px;font-size:27px}
+.welcome p{margin:0;color:#e4f2ff}
+.search{
+  display:flex;gap:10px;margin:22px 0;
+}
+.search input{
+  flex:1;min-width:0;padding:14px 16px;
+  border:1px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--text);font-size:15px;
+}
+.search button{
+  background:var(--blue);color:white;border:0;
+  border-radius:12px;padding:0 20px;
+}
+.section-title{
+  display:flex;justify-content:space-between;
+  align-items:center;margin:28px 0 14px;
+}
+.section-title h2{font-size:19px;margin:0}
+.grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+}
+.card{
+  background:var(--card);border:1px solid var(--line);
+  padding:18px;border-radius:15px;
+}
+.subject{cursor:pointer;transition:.2s}
+.subject:hover{transform:translateY(-3px);border-color:var(--blue)}
+.subject .emoji{font-size:28px}
+.subject h3{margin:10px 0 5px}
+.subject p{margin:0;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat strong{display:block;font-size:27px;color:var(--blue);margin-top:8px}
+.stat span{font-size:13px;color:var(--muted)}
+.progress{
+  height:9px;background:var(--line);border-radius:20px;
+  overflow:hidden;margin-top:12px;
+}
+.progress div{height:100%;background:var(--blue);border-radius:20px}
+.notice{padding:13px 0;border-bottom:1px solid var(--line)}
+.notice:last-child{border:0}
+.notice small{color:var(--muted)}
+.notice strong{display:block;margin-top:5px}
+.tag{
+  font-size:12px;background:#e7f1ff;color:#1765d5;
+  padding:4px 8px;border-radius:6px;
+}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:12px}
+#message{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:#183153;color:white;padding:12px 18px;
+  border-radius:10px;display:none;z-index:10;
+}
+@media(max-width:700px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:1fr}
+  .welcome h1{font-size:22px}
+  header{padding:14px 4%}
+  .container{padding:20px 4%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Knowledge<span>+</span></div>
+  <button class="header-btn" onclick="toggleTheme()">☀️ / 🌙</button>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h1>歡迎來到 Knowledge+！</h1>
+    <p>知識補給站｜讓學習更有效率，讓進步看得見。</p>
+  </section>
+
+  <div class="search">
+    <input id="searchInput" placeholder="搜尋科目、教材、單元或公告……">
+    <button onclick="searchSite()">搜尋</button>
+  </div>
+
+  <section>
+    <div class="section-title">
+      <h2>📚 各科學習入口</h2>
+      <span class="tag">國中二年級</span>
+    </div>
+    <div class="grid" id="subjects">
+      <div class="card subject" data-name="國文 康軒">
+        <div class="emoji">📖</div>
+        <h3>國文</h3><p>康軒教材</p>
+      </div>
+      <div class="card subject" data-name="英文 康軒">
+        <div class="emoji">🔤</div>
+        <h3>英文</h3><p>康軒教材</p>
+      </div>
+      <div class="card subject" data-name="數學 翰林">
+        <div class="emoji">📐</div>
+        <h3>數學</h3><p>翰林教材</p>
+      </div>
+      <div class="card subject" data-name="地理 翰林">
+        <div class="emoji">🌏</div>
+        <h3>地理</h3><p>翰林教材</p>
+      </div>
+      <div class="card subject" data-name="歷史 翰林">
+        <div class="emoji">🏛️</div>
+        <h3>歷史</h3><p>翰林教材</p>
+      </div>
+      <div class="card subject" data-name="公民 翰林">
+        <div class="emoji">⚖️</div>
+        <h3>公民</h3><p>翰林教材</p>
+      </div>
+      <div class="card subject" data-name="理化 翰林">
+        <div class="emoji">🧪</div>
+        <h3>理化</h3><p>翰林教材</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title"><h2>📊 學習概況</h2></div>
+    <div class="stats">
+      <div class="card stat">
+        <span>本週學習時間</span>
+        <strong>0 小時</strong>
+        <small>開始累積你的學習紀錄</small>
+      </div>
+      <div class="card stat">
+        <span>教材完成率</span>
+        <strong>0%</strong>
+        <div class="progress"><div style="width:0%"></div></div>
+      </div>
+      <div class="card stat">
+        <span>練習題數</span>
+        <strong>0 題</strong>
+        <small>完成練習後將顯示統計</small>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title"><h2>📝 學習工具</h2></div>
+    <div class="grid">
+      <div class="card subject" onclick="showMessage('錯題本功能即將開放')">
+        <div class="emoji">📕</div><h3>錯題本</h3><p>整理需要複習的題目</p>
+      </div>
+      <div class="card subject" onclick="showMessage('模擬考功能即將開放')">
+        <div class="emoji">📝</div><h3>模擬考試</h3><p>檢驗自己的學習成果</p>
+      </div>
+      <div class="card subject" onclick="showMessage('學習分析功能即將開放')">
+        <div class="emoji">📈</div><h3>學習分析</h3><p>追蹤個人學習進度</p>
+      </div>
+      <div class="card subject" onclick="showMessage('AI 助教功能即將開放')">
+        <div class="emoji">🤖</div><h3>AI 學習助教</h3><p>協助解答學習問題</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title"><h2>📢 最新公告</h2></div>
+    <div class="card">
+      <div class="notice">
+        <span class="tag">系統公告</span>
+        <strong>歡迎使用 Knowledge+ 知識補給站！</strong>
+        <small>系統示範公告</small>
+      </div>
+      <div class="notice">
+        <span class="tag">學習活動</span>
+        <strong>開始規劃你的每日學習目標吧！</strong>
+        <small>系統示範公告</small>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Knowledge+ 知識補給站 © 2026<br>
+  讓知識累積，讓每一次努力都看得見。
+</footer>
+
+<div id="message"></div>
+
+<script>
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+}
+function showMessage(text){
+  const box=document.getElementById("message");
+  box.textContent=text;
+  box.style.display="block";
+  setTimeout(()=>box.style.display="none",2200);
+}
+function searchSite(){
+  const query=document.getElementById("searchInput").value.trim();
+  if(!query){showMessage("請輸入搜尋內容");return;}
+  let found=0;
+  document.querySelectorAll(".subject").forEach(item=>{
+    const match=item.dataset.name?.includes(query);
+    if(item.dataset.name){
+      item.style.display=match?"block":"none";
+      if(match)found++;
+    }
+  });
+  showMessage(found?`找到 ${found} 個相關科目`:"目前沒有找到相關科目");
+}
+document.querySelectorAll(".subject[data-name]").forEach(item=>{
+  item.addEventListener("click",()=>{
+    showMessage(item.querySelector("h3").textContent+"：教材功能即將開放");
+  });
+});
+</script>
+</body>
+</html>
