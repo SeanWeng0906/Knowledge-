@@ -255,5 +255,15 @@ document.querySelectorAll(".subject[data-name]").forEach(item=>{
   });
 });
 </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+const SUPABASE_URL = "https://sdnulmmbftgkjssgsjls.supabase.co";
+const SUPABASE_KEY = "sb_publishable_tPbFAskmn_F5vbkRi2E83w_3lfeJH2q";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
 </body>
 </html>
