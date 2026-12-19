@@ -265,5 +265,44 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 </script>
+  <div id="login-section" style="
+  max-width:400px;
+  margin:30px auto;
+  padding:24px;
+  background:#ffffff;
+  border-radius:16px;
+  text-align:center;
+  box-shadow:0 4px 20px rgba(0,0,0,0.1);
+">
+  <h2>Knowledge+ 登入</h2>
+  <p>登入後開始你的學習旅程</p>
+
+  <button onclick="googleLogin()" style="
+    width:100%;
+    padding:14px;
+    border:0;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
+  ">
+    使用 Google 帳號登入
+  </button>
+</div>
+
+<script>
+async function googleLogin() {
+  const { error } = await supabaseClient.auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo: 'https://seanweng0906.github.io/Knowledge-/'
+    }
+  });
+
+  if (error) {
+    alert('登入失敗：' + error.message);
+  }
+}
+</script>
 </body>
 </html>
