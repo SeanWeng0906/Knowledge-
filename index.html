@@ -108,6 +108,7 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:12px}
 </head>
 <body>
 
+
 <header>
   <div class="logo">Knowledge<span>+</span></div>
 
@@ -116,7 +117,7 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:12px}
       ☀️ / 🌙
     </button>
 
-    <button onclick="googleLogin()" style="
+    <button id="loginBtn" onclick="googleLogin()" style="
       background:#2878e8;
       color:white;
       border:0;
@@ -128,6 +129,7 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:12px}
     </button>
   </div>
 </header>
+
 
 <main class="container">
 
@@ -295,6 +297,50 @@ async function googleLogin() {
     alert('登入失敗：' + error.message);
   }
 }
+
+// 更新登入按鈕
+async function updateLoginStatus() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  const loginBtn = document.getElementById('loginBtn');
+
+  if (!loginBtn) return;
+
+  if (user) {
+    const displayName =
+      user.user_metadata.full_name ||
+      user.user_metadata.name ||
+      user.email ||
+      'Google 使用者';
+
+    loginBtn.textContent = displayName + '（登出）';
+    loginBtn.onclick = googleLogout;
+  } else {
+    loginBtn.textContent = '登入';
+    loginBtn.onclick = googleLogin;
+  }
+}
+
+// 登出
+async function googleLogout() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert('登出失敗：' + error.message);
+    return;
+  }
+
+  await updateLoginStatus();
+}
+
+// 監聽登入狀態
+supabaseClient.auth.onAuthStateChange(() => {
+  updateLoginStatus();
+});
+
+// 網頁載入時檢查登入狀態
+updateLoginStatus();
 </script>
+
 </body>
 </html>
